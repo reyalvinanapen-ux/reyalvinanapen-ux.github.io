@@ -242,6 +242,21 @@ article[id]{scroll-margin-top:88px}
 
 /* Amazon dashboard gallery */
 .am-tabs,.am-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.am-controls{justify-content:space-between}.am-tab[aria-pressed="true"]{background:rgba(6,182,212,.16);border-color:var(--teal);color:var(--teal)}.am-slide[hidden]{display:none}.am-image{display:block;width:100%;padding:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg2);cursor:zoom-in}.am-image img{width:100%;height:auto}.am-slide figcaption{margin-top:8px}#am-count{font-family:var(--fm);color:var(--muted);font-size:12px}#am-dialog{position:fixed;inset:0;margin:auto;width:min(96vw,1600px);max-width:96vw;max-height:96vh;background:var(--bg2);color:var(--text);border:1px solid var(--border2);border-radius:12px;padding:12px;overflow:auto}#am-dialog::backdrop{background:rgba(0,0,0,.85)}#am-dialog img{width:100%;max-height:82vh;object-fit:contain;margin-top:10px}
+
+#case-paid-media{scroll-margin-top:92px}
+#pm-preview{padding:clamp(14px,3vw,28px);background:#0a1728;border:1px solid #28435b;border-radius:16px;color:#edf6ff}
+.pm-controls{display:flex;flex-wrap:wrap;gap:16px}
+.pm-controls label{flex:1 1 175px;font-size:13px;color:#b9ccdf}
+.pm-controls select{display:block;width:100%;padding:11px;background:#14243d;color:white;border:1px solid #44607b;border-radius:8px;font:inherit;margin-top:6px}
+#pm-preview .cs-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:19px 0}
+#pm-preview .cs-kpi{padding:16px 4px}
+#pm-preview .cs-kl{color:#bccfe2;font-size:11px;margin-top:8px}
+#pm-preview .cs-kv{color:#60e5ce;font-size:clamp(16px,2.1vw,25px)}
+.pm-track{height:10px;background:#314463;border-radius:8px;overflow:hidden;margin:12px 0}
+#pm-fill{height:100%;background:#2dd4bf}
+#pm-quality{font-size:15px;line-height:1.6}
+#pm-preview small{color:#b3c5db;font-size:12px;line-height:1.6}
+@media(max-width:650px){#pm-preview .cs-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#case-paid-media .cs-body,#case-paid-media .cs-banner{padding:18px}#case-paid-media .btn{white-space:normal;text-align:center}}
 </style>
 </head>
 <body>
@@ -1062,6 +1077,50 @@ ${lines}
   </div></div>
 </article>
 
+<article class="cs-article" id="case-paid-media">
+<div class="cs-banner" style="background:linear-gradient(125deg,rgba(13,148,136,.18),rgba(37,99,235,.13))">
+<div class="cs-num" style="color:var(--teal)">Case Study 07 · Paid Media &amp; CRM Analytics</div>
+<h2 class="cs-atitle">Paid Media &amp; Marketing Intelligence</h2>
+<p class="cs-brief">In November, an Australian equipment supplier received 39 more enquiries than in October, yet 63 fewer leads qualified. I built a seven-page Looker Studio report to investigate where prospects dropped out and which campaigns deserved a larger budget.</p>
+<p class="cs-p" style="color:var(--teal);margin:16px 0">Synthetic portfolio demonstration · Australia · January 2025 – November 2026 · AUD</p>
+<a class="btn btn-p btn-sm" href="https://datastudio.google.com/reporting/9d776bcd-8720-46ed-ad0f-73f6164d5076/page/6BZFG" target="_blank" rel="noopener noreferrer">Open Looker Studio ↗</a>
+</div>
+<div class="cs-body">
+<section class="cs-sect">
+<h3 class="cs-sh"><span class="cs-sn">01</span>Explore the results</h3>
+<p class="cs-p">Choose a month and channel to compare advertising costs, lead quality and sales. This preview uses the same synthetic data as the Google report and works without a Google account.</p>
+<div id="pm-preview">
+<div class="pm-controls"><label>Reporting month<select id="pm-month"></select></label><label>Advertising channel<select id="pm-channel"><option value="">All channels</option></select></label></div>
+<div aria-live="polite"><div class="cs-kpis" id="pm-stats"></div><div id="pm-quality"></div></div>
+<div class="pm-track" aria-hidden="true"><div id="pm-fill"></div></div>
+<small>Revenue counts deals closed during the month. Qualification and open pipeline follow leads acquired that month through 30 November 2026. Recent leads have had less time to qualify.</small>
+</div></section>
+<section class="cs-sect"><h3 class="cs-sh"><span class="cs-sn">02</span>Why I separated enquiries from closed sales</h3>
+<p class="cs-p">November recorded 59 wins, but only three came from leads first acquired that month. Counting all 59 against November enquiries would overstate how quickly the sales team converted new prospects.</p>
+<p class="cs-p">I generated 699 days of data in Python and assigned each lead to its first paid campaign. I grouped leads and deals by date, campaign, state and device before combining them with spend. That kept one campaign’s cost from being repeated for every customer. I then connected the Google Sheets reporting tables to Looker Studio.</p></section>
+<section class="cs-sect"><h3 class="cs-sh"><span class="cs-sn">03</span>Where I would test the next advertising dollar</h3>
+<p class="cs-p">In November 2026, Meta generated 350 enquiries at A$48 each. LinkedIn generated 62 at A$170 each. Yet LinkedIn qualified 42 of those 62 prospects and had A$256,001 in open deals, compared with A$137,055 for Meta.</p>
+<p class="cs-p">I would keep a test budget on LinkedIn and compare gross profit per advertising dollar once both groups have had 90 days to convert. Open deals can still fall through. For Meta, I would test a purchase timeframe question on the enquiry form and track its effect on cost per qualified lead.</p></section>
+</div>
+<div class="cs-footer"><span class="cs-p">Looker Studio · Google Sheets · Python</span><a class="btn btn-p btn-sm" href="https://datastudio.google.com/reporting/9d776bcd-8720-46ed-ad0f-73f6164d5076/page/6BZFG" target="_blank" rel="noopener noreferrer">Open Looker Studio ↗</a></div>
+</article>
+<script>
+(()=>{
+const data=[["2025-01","Google Ads",37984.09,19764.0,657.0,370.0,0.0,1.0],["2025-01","LinkedIn Ads",11028.31,35958.0,46.0,40.0,0.0,1.0],["2025-01","Meta Ads",12132.04,0.0,443.0,117.0,0.0,0.0],["2025-01","Microsoft Ads",5553.62,0.0,71.0,30.0,0.0,0.0],["2025-01","TikTok Ads",3458.03,0.0,48.0,5.0,0.0,0.0],["2025-01","YouTube Ads",4505.42,0.0,25.0,7.0,0.0,0.0],["2025-02","Google Ads",35419.34,180704.0,574.0,317.0,0.0,10.0],["2025-02","LinkedIn Ads",11434.75,32832.0,50.0,42.0,0.0,1.0],["2025-02","Meta Ads",12558.86,76913.0,431.0,92.0,0.0,10.0],["2025-02","Microsoft Ads",6100.31,0.0,64.0,33.0,0.0,0.0],["2025-02","TikTok Ads",3033.38,0.0,44.0,6.0,0.0,0.0],["2025-02","YouTube Ads",4113.5,30053.0,19.0,7.0,0.0,1.0],["2025-03","Google Ads",32369.54,565409.0,501.0,280.0,0.0,37.0],["2025-03","LinkedIn Ads",10345.45,69031.0,49.0,37.0,0.0,2.0],["2025-03","Meta Ads",13800.62,59795.0,484.0,112.0,0.0,6.0],["2025-03","Microsoft Ads",6367.94,5488.0,101.0,52.0,0.0,4.0],["2025-03","TikTok Ads",2792.68,23725.0,28.0,5.0,0.0,2.0],["2025-03","YouTube Ads",3525.44,65813.0,25.0,5.0,0.0,3.0],["2025-04","Google Ads",34798.58,328316.0,522.0,290.0,0.0,32.0],["2025-04","LinkedIn Ads",9736.78,173970.0,40.0,32.0,0.0,5.0],["2025-04","Meta Ads",15496.11,91511.0,514.0,109.0,0.0,11.0],["2025-04","Microsoft Ads",6171.39,7593.0,76.0,42.0,0.0,4.0],["2025-04","TikTok Ads",3095.01,0.0,24.0,3.0,0.0,0.0],["2025-04","YouTube Ads",3493.05,63305.0,21.0,7.0,0.0,2.0],["2025-05","Google Ads",36465.53,422694.0,546.0,296.0,0.0,41.0],["2025-05","LinkedIn Ads",8839.1,121708.0,40.0,33.0,0.0,3.0],["2025-05","Meta Ads",15051.45,82486.0,479.0,121.0,0.0,8.0],["2025-05","Microsoft Ads",5386.42,13713.0,75.0,42.0,0.0,7.0],["2025-05","TikTok Ads",3565.53,10746.0,38.0,6.0,0.0,1.0],["2025-05","YouTube Ads",3708.35,53321.0,19.0,6.0,0.0,2.0],["2025-06","Google Ads",38905.01,350283.0,619.0,347.0,0.0,30.0],["2025-06","LinkedIn Ads",9371.61,296990.0,34.0,25.0,0.0,7.0],["2025-06","Meta Ads",13558.82,101924.0,424.0,104.0,0.0,13.0],["2025-06","Microsoft Ads",5042.1,2704.0,46.0,22.0,0.0,2.0],["2025-06","TikTok Ads",3754.73,0.0,41.0,6.0,0.0,0.0],["2025-06","YouTube Ads",4208.63,21828.0,24.0,7.0,0.0,1.0],["2025-07","Google Ads",40856.95,493464.0,601.0,355.0,0.0,31.0],["2025-07","LinkedIn Ads",10967.02,29888.0,54.0,48.0,0.0,1.0],["2025-07","Meta Ads",12843.89,139129.0,401.0,106.0,0.0,14.0],["2025-07","Microsoft Ads",5510.91,4723.0,70.0,36.0,0.0,2.0],["2025-07","TikTok Ads",3756.5,11462.0,33.0,5.0,0.0,1.0],["2025-07","YouTube Ads",4782.93,33380.0,26.0,2.0,0.0,1.0],["2025-08","Google Ads",36442.96,372672.0,541.0,315.0,0.0,31.0],["2025-08","LinkedIn Ads",11437.88,181486.0,34.0,24.0,0.0,5.0],["2025-08","Meta Ads",12533.77,73715.0,432.0,113.0,0.0,8.0],["2025-08","Microsoft Ads",6087.13,3937.0,64.0,33.0,0.0,2.0],["2025-08","TikTok Ads",3151.08,0.0,42.0,5.0,0.0,0.0],["2025-08","YouTube Ads",4380.82,0.0,26.0,4.0,0.0,0.0],["2025-09","Google Ads",36094.48,726202.0,587.0,358.0,0.0,49.0],["2025-09","LinkedIn Ads",11715.09,192226.0,47.0,39.0,0.0,6.0],["2025-09","Meta Ads",14589.9,114705.0,523.0,119.0,0.0,11.0],["2025-09","Microsoft Ads",6855.44,9851.0,75.0,41.0,0.0,5.0],["2025-09","TikTok Ads",3005.06,0.0,46.0,6.0,0.0,0.0],["2025-09","YouTube Ads",4137.58,0.0,22.0,3.0,0.0,0.0],["2025-10","Google Ads",36336.97,272169.0,558.0,324.0,0.0,32.0],["2025-10","LinkedIn Ads",10524.02,166962.0,37.0,25.0,0.0,4.0],["2025-10","Meta Ads",16113.65,102089.0,551.0,134.0,0.0,10.0],["2025-10","Microsoft Ads",6637.52,4756.0,91.0,57.0,0.0,3.0],["2025-10","TikTok Ads",3121.65,0.0,32.0,7.0,0.0,0.0],["2025-10","YouTube Ads",3758.51,0.0,24.0,4.0,0.0,0.0],["2025-11","Google Ads",36002.97,272507.0,550.0,325.0,0.0,33.0],["2025-11","LinkedIn Ads",8828.75,75773.0,52.0,34.0,0.0,2.0],["2025-11","Meta Ads",15526.26,136578.0,540.0,138.0,0.0,16.0],["2025-11","Microsoft Ads",5584.58,3801.0,78.0,54.0,0.0,2.0],["2025-11","TikTok Ads",3452.57,15245.0,48.0,5.0,0.0,1.0],["2025-11","YouTube Ads",3608.74,0.0,26.0,7.0,0.0,0.0],["2025-12","Google Ads",41504.77,761349.0,416.0,238.0,0.0,49.0],["2025-12","LinkedIn Ads",9980.7,0.0,22.0,17.0,0.0,0.0],["2025-12","Meta Ads",15401.59,138710.0,357.0,102.0,0.0,15.0],["2025-12","Microsoft Ads",5626.42,5216.0,55.0,36.0,0.0,3.0],["2025-12","TikTok Ads",4071.64,0.0,40.0,9.0,0.0,0.0],["2025-12","YouTube Ads",4417.89,0.0,17.0,3.0,0.0,0.0],["2026-01","Google Ads",41549.8,460188.0,665.0,397.0,0.0,42.0],["2026-01","LinkedIn Ads",11057.75,169697.0,52.0,38.0,0.0,4.0],["2026-01","Meta Ads",13176.02,96527.0,467.0,101.0,0.0,12.0],["2026-01","Microsoft Ads",5571.09,13526.0,78.0,53.0,0.0,7.0],["2026-01","TikTok Ads",3880.22,9847.0,50.0,11.0,0.0,1.0],["2026-01","YouTube Ads",4836.71,0.0,33.0,9.0,0.0,0.0],["2026-02","Google Ads",40008.08,409270.0,640.0,388.0,0.0,37.0],["2026-02","LinkedIn Ads",12405.96,51090.0,59.0,51.0,0.0,2.0],["2026-02","Meta Ads",13373.58,120934.0,449.0,97.0,0.0,12.0],["2026-02","Microsoft Ads",6398.57,9675.0,80.0,51.0,0.0,6.0],["2026-02","TikTok Ads",3507.38,27280.0,44.0,6.0,0.0,2.0],["2026-02","YouTube Ads",4919.66,0.0,30.0,5.0,0.0,0.0],["2026-03","Google Ads",38007.86,301292.0,613.0,353.0,0.0,31.0],["2026-03","LinkedIn Ads",11978.88,178633.0,46.0,36.0,0.0,4.0],["2026-03","Meta Ads",14344.85,129406.0,460.0,124.0,0.0,12.0],["2026-03","Microsoft Ads",6846.02,8525.0,89.0,68.0,0.0,5.0],["2026-03","TikTok Ads",3249.87,10550.0,48.0,6.0,0.0,1.0],["2026-03","YouTube Ads",4389.47,19868.0,25.0,5.0,0.0,1.0],["2026-04","Google Ads",37206.41,475774.0,559.0,337.0,0.0,48.0],["2026-04","LinkedIn Ads",11348.12,157952.0,44.0,36.0,0.0,4.0],["2026-04","Meta Ads",16462.79,92922.0,526.0,136.0,0.0,12.0],["2026-04","Microsoft Ads",7124.04,13843.0,97.0,61.0,0.0,7.0],["2026-04","TikTok Ads",3166.16,32584.0,25.0,4.0,0.0,2.0],["2026-04","YouTube Ads",3981.76,0.0,17.0,3.0,0.0,0.0],["2026-05","Google Ads",37368.78,531198.0,533.0,311.0,0.0,49.0],["2026-05","LinkedIn Ads",9685.16,253834.0,48.0,38.0,0.0,6.0],["2026-05","Meta Ads",16484.01,109856.0,566.0,139.0,0.0,14.0],["2026-05","Microsoft Ads",6214.59,5804.0,78.0,58.0,0.0,3.0],["2026-05","TikTok Ads",3469.34,0.0,41.0,6.0,0.0,0.0],["2026-05","YouTube Ads",3781.28,0.0,20.0,7.0,0.0,0.0],["2026-06","Google Ads",42543.55,628204.0,622.0,364.0,0.0,41.0],["2026-06","LinkedIn Ads",9966.68,246257.0,31.0,25.0,0.0,6.0],["2026-06","Meta Ads",16059.98,101698.0,510.0,133.0,0.0,12.0],["2026-06","Microsoft Ads",5824.31,12244.0,66.0,46.0,0.0,6.0],["2026-06","TikTok Ads",4060.52,0.0,47.0,4.0,0.0,0.0],["2026-06","YouTube Ads",4509.39,0.0,21.0,7.0,0.0,0.0],["2026-07","Google Ads",44492.3,456509.0,634.0,411.0,0.0,33.0],["2026-07","LinkedIn Ads",11388.91,107139.0,47.0,41.0,0.0,3.0],["2026-07","Meta Ads",14537.31,155017.0,426.0,108.0,0.0,14.0],["2026-07","Microsoft Ads",5893.92,14683.0,66.0,47.0,0.0,8.0],["2026-07","TikTok Ads",4280.15,0.0,51.0,9.0,0.0,0.0],["2026-07","YouTube Ads",5151.5,57116.0,29.0,8.0,0.0,2.0],["2026-08","Google Ads",54729.51,462588.0,414.0,252.0,104693.0,43.0],["2026-08","LinkedIn Ads",15804.51,162365.0,27.0,23.0,0.0,5.0],["2026-08","Meta Ads",17375.17,72083.0,243.0,56.0,12586.0,8.0],["2026-08","Microsoft Ads",8117.38,11760.0,55.0,36.0,6210.0,6.0],["2026-08","TikTok Ads",4899.77,0.0,26.0,4.0,0.0,0.0],["2026-08","YouTube Ads",6542.52,0.0,18.0,4.0,0.0,0.0],["2026-09","Google Ads",33418.61,508880.0,362.0,354.0,551994.0,36.0],["2026-09","LinkedIn Ads",10589.23,135992.0,40.0,39.0,388132.0,3.0],["2026-09","Meta Ads",11945.15,117733.0,189.0,138.0,246152.0,12.0],["2026-09","Microsoft Ads",5896.58,7309.0,59.0,59.0,1849.0,4.0],["2026-09","TikTok Ads",2850.47,0.0,19.0,8.0,13451.0,0.0],["2026-09","YouTube Ads",3971.37,0.0,14.0,8.0,24735.0,0.0],["2026-10","Google Ads",38227.53,567130.0,619.0,379.0,1294712.0,41.0],["2026-10","LinkedIn Ads",11621.64,148678.0,54.0,42.0,580161.0,4.0],["2026-10","Meta Ads",16527.88,131279.0,408.0,109.0,358147.0,13.0],["2026-10","Microsoft Ads",7500.74,1542.0,92.0,71.0,38311.0,1.0],["2026-10","TikTok Ads",3296.84,9940.0,31.0,5.0,16431.0,1.0],["2026-10","YouTube Ads",4149.2,0.0,19.0,5.0,51620.0,0.0],["2026-11","Google Ads",38913.37,525614.0,685.0,354.0,624930.0,41.0],["2026-11","LinkedIn Ads",10539.2,75664.0,62.0,42.0,256001.0,2.0],["2026-11","Meta Ads",16935.42,60886.0,350.0,76.0,137055.0,7.0],["2026-11","Microsoft Ads",6847.36,10833.0,98.0,66.0,15662.0,6.0],["2026-11","TikTok Ads",3479.25,17775.0,45.0,7.0,16420.0,1.0],["2026-11","YouTube Ads",4048.64,66892.0,22.0,3.0,0.0,2.0]],el=id=>document.getElementById('pm-'+id),month=el('month'),channel=el('channel');
+for(const m of [...new Set(data.map(r=>r[0]))].reverse())month.add(new Option(new Date(m+'-01T12:00:00').toLocaleDateString('en-AU',{month:'long',year:'numeric'}),m));
+for(const c of [...new Set(data.map(r=>r[1]))].sort())channel.add(new Option(c,c));
+function update(){
+const rows=data.filter(r=>r[0]===month.value&&(!channel.value||r[1]===channel.value));
+const [spend,sales,leads,mql,pipeline,wins]=[2,3,4,5,6,7].map(i=>rows.reduce((a,r)=>a+r[i],0));
+const fmt=x=>Math.round(x).toLocaleString('en-AU'),money=x=>'A$'+fmt(x);
+el('stats').innerHTML=[['Ad spend',money(spend)],['Closed revenue',money(sales)],['ROAS',spend?(sales/spend).toFixed(2)+'×':'—'],['Cost per lead',leads?money(spend/leads):'—'],['Open pipeline',money(pipeline)],['New customers',fmt(wins)]].map(([k,v])=>'<div class="cs-kpi"><div class="cs-kv">'+v+'</div><div class="cs-kl">'+k+'</div></div>').join('');
+const q=leads?100*mql/leads:0;
+el('quality').textContent=leads?fmt(mql)+' of '+fmt(leads)+' leads qualified ('+q.toFixed(1)+'%)':'No leads acquired this month';
+el('fill').style.width=q+'%';
+}
+channel.onchange=month.onchange=update;update();
+})();
+</script>
     </div><!-- end cs-full -->
   </div>
 </section>
@@ -1233,6 +1292,13 @@ const JOBS=[
 ];
 
 const PROJECTS=[
+  {cat:'Paid Media · B2B Marketing Analytics',cc:'#2DD4BF',cb:'rgba(45,212,191,.1)',
+   title:'Paid Media &amp; Marketing Intelligence',
+   prob:'Should a forklift supplier increase its advertising budget when enquiries rise but fewer prospects qualify?',
+   built:'A seven-page Looker Studio dashboard connecting six advertising platforms with a simulated sales pipeline for an Australian industrial equipment supplier.',
+   impact:'The November 2026 simulation showed 3.2% more enquiries but 10.3% fewer qualified leads. I recommended checking sales follow-up before increasing bids.',
+   tools:['Looker Studio','Google Sheets','Python','First-touch attribution','CRM analytics'],
+   dashUrl:'https://datastudio.google.com/reporting/9d776bcd-8720-46ed-ad0f-73f6164d5076/page/6BZFG',caseUrl:'#case-paid-media'},
   {cat:'Amazon · E-commerce Analytics',cc:'#F59E0B',cb:'rgba(245,158,11,.1)',
    title:'Amazon Seller Performance Dashboard',
    prob:'Growing revenue does not always mean growing profit. Amazon sellers need to understand how advertising, fulfilment fees, stockouts and returns affect their bottom line.',
